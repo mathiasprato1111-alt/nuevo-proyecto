@@ -1,6 +1,6 @@
 # La Antorcha del Acantilado
 
-![Banner de La Antorcha del Acantilado](docs/banner.jpg)
+![Banner de La Antorcha del Acantilado](docs/banner.jpeg)
 
 <div align="center">
 
