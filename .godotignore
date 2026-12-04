@@ -1,0 +1,7 @@
+# Archivos y carpetas ignorados por herramientas de empaquetado / Godot
+.git/
+.github/
+docs/
+build/
+*.md
+LICENSE

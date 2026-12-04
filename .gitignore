@@ -4,7 +4,9 @@
 # Godot-specific ignores
 *.translation
 export.cfg
-export_presets.cfg
+
+# Build artifacts
+build/
 
 # Imported textures and samples
 .import/

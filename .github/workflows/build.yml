@@ -1,0 +1,67 @@
+name: Build & Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  export:
+    name: Export Godot 4.3 Builds
+    runs-on: ubuntu-latest
+    container:
+      image: barichello/godot-ci:4.3
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Prepare build directories
+        run: |
+          mkdir -p build/linux build/windows build/web
+
+      - name: Import Godot project
+        run: |
+          cd godot_project
+          godot --headless --quit
+
+      - name: Export Linux
+        run: |
+          cd godot_project
+          godot --headless --verbose --export-release "Linux" ../build/linux/la-antorcha-del-acantilado.x86_64
+
+      - name: Export Windows
+        run: |
+          cd godot_project
+          godot --headless --verbose --export-release "Windows Desktop" ../build/windows/la-antorcha-del-acantilado.exe
+
+      - name: Export Web
+        run: |
+          cd godot_project
+          godot --headless --verbose --export-release "Web" ../build/web/index.html
+
+      - name: Package artifacts
+        run: |
+          cd build
+          zip -r la-antorcha-del-acantilado-linux.zip linux/
+          zip -r la-antorcha-del-acantilado-windows.zip windows/
+          zip -r la-antorcha-del-acantilado-web.zip web/
+
+      - name: Upload workflow artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: godot-builds
+          path: build/*.zip
+
+      - name: Create GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            build/la-antorcha-del-acantilado-linux.zip
+            build/la-antorcha-del-acantilado-windows.zip
+            build/la-antorcha-del-acantilado-web.zip

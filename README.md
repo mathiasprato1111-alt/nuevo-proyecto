@@ -1,12 +1,18 @@
+# La Antorcha del Acantilado
+
 ![Banner de La Antorcha del Acantilado](docs/banner.jpg)
 
-# La Antorcha del Acantilado
+<div align="center">
 
 ![Godot Engine](https://img.shields.io/badge/Godot-4.x-478CBF?style=for-the-badge&logo=godot-engine&logoColor=white)
 ![GDScript](https://img.shields.io/badge/GDScript-2.0-355570?style=for-the-badge&logo=godot-engine&logoColor=white)
 ![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg?style=for-the-badge)
 ![Genre](https://img.shields.io/badge/G%C3%A9nero-Plataformas%202D-orange?style=for-the-badge)
 ![Status](https://img.shields.io/badge/Estado-Prototipo%20Jugable%20(1%20Nivel)-success?style=for-the-badge)
+
+</div>
+
+---
 
 Un pueblo costero partido en dos por un desfiladero interminable: los puentes colgantes cedieron y la niebla baja cada noche hasta casi borrar el suelo. **Valeria**, una mensajera entrenada para cruzar cornisas y vigas rotas, debe avanzar de saliente en saliente llevando una antorcha de señal hasta la torre de vigía antes de que la bruma cubra el último paso seguro.
 
