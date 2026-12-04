@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Documentación de Godot 4
+    url: https://docs.godotengine.org/es/4.x/
+    about: Consulta la documentación oficial del motor antes de abrir un issue técnico.

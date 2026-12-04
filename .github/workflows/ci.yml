@@ -1,0 +1,45 @@
+name: Godot CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  gdscript-lint:
+    name: GDScript Lint
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install gdtoolkit
+        run: pip install gdtoolkit
+
+      - name: Run gdlint
+        run: gdlint godot_project/scripts/ godot_project/tests/
+
+  godot-headless-test:
+    name: Godot Headless Validation & Tests
+    runs-on: ubuntu-latest
+    container:
+      image: barichello/godot-ci:4.3
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate project import
+        run: |
+          cd godot_project
+          godot --headless --quit
+
+      - name: Run mechanics tests
+        run: |
+          cd godot_project
+          godot --headless -s tests/test_mechanics.gd

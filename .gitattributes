@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.gd text diff=python
+*.tscn text
+*.tres text
+*.godot text
+*.md text

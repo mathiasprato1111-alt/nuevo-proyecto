@@ -1,0 +1,38 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/watchtower.gd" id="1_tower"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tower"]
+size = Vector2(72, 110)
+
+[node name="Watchtower" type="Area2D"]
+collision_mask = 2
+script = ExtResource("1_tower")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -55)
+shape = SubResource("RectangleShape2D_tower")
+
+[node name="TowerBody" type="ColorRect" parent="."]
+offset_left = -26.0
+offset_top = -96.0
+offset_right = 26.0
+color = Color(0.24, 0.29, 0.38, 1)
+
+[node name="Roof" type="Polygon2D" parent="."]
+position = Vector2(0, -96)
+color = Color(0.16, 0.2, 0.28, 1)
+polygon = PackedVector2Array(-34, 0, 0, -26, 34, 0)
+
+[node name="LanternCore" type="ColorRect" parent="."]
+offset_left = -10.0
+offset_top = -92.0
+offset_right = 10.0
+offset_bottom = -72.0
+color = Color(0.18, 0.21, 0.26, 1)
+
+[node name="BeaconBeam" type="Polygon2D" parent="."]
+visible = false
+position = Vector2(0, -82)
+color = Color(1, 0.86, 0.42, 0.38)
+polygon = PackedVector2Array(-8, -8, 8, -8, 220, -240, 220, 80)

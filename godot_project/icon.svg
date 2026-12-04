@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#08090c"/>
+      <stop offset="65%" stop-color="#14161c"/>
+      <stop offset="100%" stop-color="#2b2f38"/>
+    </linearGradient>
+    <linearGradient id="mist" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8b929e" stop-opacity="0"/>
+      <stop offset="55%" stop-color="#6e7582" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#a5acb8" stop-opacity="0.88"/>
+    </linearGradient>
+    <radialGradient id="torchHalo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#e4e7ed" stop-opacity="0.85"/>
+      <stop offset="45%" stop-color="#8b929e" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#08090c" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Fondo abismal -->
+  <rect width="128" height="128" rx="20" fill="url(#bg)"/>
+
+  <!-- Acantilados laterales (desfiladero) -->
+  <polygon points="0,12 40,22 34,58 46,90 28,128 0,128" fill="#101217"/>
+  <polygon points="128,8 86,28 96,64 80,98 98,128 128,128" fill="#0d0f13"/>
+
+  <!-- Torre de vigía apagada en la cima derecha -->
+  <rect x="92" y="12" width="16" height="24" fill="#23262e"/>
+  <polygon points="89,12 100,2 111,12" fill="#17191f"/>
+  <rect x="97" y="16" width="6" height="6" fill="#08090c"/>
+
+  <!-- Viga rota / cornisa suspendida -->
+  <polygon points="28,74 72,68 70,76 28,82" fill="#2d313b"/>
+  <line x1="28" y1="74" x2="12" y2="48" stroke="#3c414d" stroke-width="2" stroke-dasharray="3 2"/>
+
+  <!-- Silueta de Valeria sosteniendo la antorcha -->
+  <polygon points="48,71 54,48 60,71" fill="#050608"/>
+  <circle cx="54" cy="45" r="4" fill="#050608"/>
+
+  <!-- Halo y llama espectral monocromática -->
+  <circle cx="64" cy="44" r="18" fill="url(#torchHalo)"/>
+  <line x1="57" y1="53" x2="64" y2="45" stroke="#454a54" stroke-width="2.2" stroke-linecap="round"/>
+  <polygon points="64,36 60,44 64,47 68,44" fill="#eef1f6"/>
+
+  <!-- Niebla ascendente desde el fondo -->
+  <rect x="0" y="72" width="128" height="56" rx="20" fill="url(#mist)"/>
+  <path d="M0,96 Q32,86 64,95 T128,92 L128,128 L0,128 Z" fill="#4f5561" opacity="0.55"/>
+  <path d="M0,108 Q40,100 76,109 T128,105 L128,128 L0,128 Z" fill="#8f96a3" opacity="0.65"/>
+</svg>
