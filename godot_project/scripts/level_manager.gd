@@ -137,4 +137,7 @@ func _on_beacon_ignited() -> void:
 
 
 func _update_hud() -> void:
-	_hud_status.text = "Faroles: %d / %d  |  [R] Reiniciar  |  [Esc] Pausa" % [_lit_braziers, _total_braziers]
+	_hud_status.text = (
+		"Faroles: %d / %d  |  [R] Reiniciar  |  [Esc] Pausa"
+		% [_lit_braziers, _total_braziers]
+	)

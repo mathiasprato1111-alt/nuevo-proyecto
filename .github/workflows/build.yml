@@ -22,6 +22,10 @@ jobs:
       - name: Prepare build directories
         run: |
           mkdir -p build/linux build/windows build/web
+          mkdir -p ~/.local/share/godot
+          if [ -d /root/.local/share/godot/export_templates ] && [ ! -e ~/.local/share/godot/export_templates ]; then
+            ln -s /root/.local/share/godot/export_templates ~/.local/share/godot/export_templates
+          fi
 
       - name: Import Godot project
         run: |
